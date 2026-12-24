@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odoo ERP: six business cases</title>
+<meta name="description" content="Follow one order through a small factory in your browser, then decide what fits into a project. A showcase of six Odoo business cases.">
+<meta property="og:title" content="Odoo ERP: six business cases, from request to working setup"><meta property="og:image" content="https://oabuabbas.github.io/odoo-erp-cases/demo/poster.webp">
+<style>
+:root{--paper:#E9EEF4;--surface:#fff;--ink:#0E1B2E;--muted:#4d5a6d;--a:#1D4ED8;--line:rgba(14,27,46,.14);--soft:rgba(14,27,46,.06);--ok:#0B7A4B;--mid:#A85A00;--bad:#C4162A;--gas:#C46A12;--wood:#C9B79E;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#08090C;--surface:#111318;--ink:#F4F4F3;--muted:#A6A7AD;--a:#FF6A5C;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.06);--ok:#3FCB8B;--mid:#FFB04A;--bad:#FF5A63;--gas:#FFB04A;--wood:#4A3F33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 16px 56px}img{display:block;width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2{font-size:27px;line-height:1.25;margin:0 0 10px}p{margin:0 0 16px;max-width:70ch}a{color:var(--a)}section{margin-top:52px}
+.demo{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px}.set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:0;padding:0;margin:0;min-width:0}.set legend{float:left;padding:0;margin-right:8px;color:var(--muted);font-size:16px}
+button{font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 15px;cursor:pointer}button:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.go{background:var(--a);border-color:var(--a);color:#fff}@media (prefers-color-scheme:dark){.go{color:#08090C}}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.score b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.score span{color:var(--muted);font-size:16px}
+.n{color:var(--muted);font-size:16px}dl{margin:0 0 22px;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--muted)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.pics img{border-radius:14px;border:1px solid var(--line)}figure{margin:0}figcaption{color:var(--muted);font-size:16px;margin-top:8px}
+.tabs{border-bottom:1px solid var(--line);padding-bottom:18px}.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px}.two[hidden]{display:none}.col{min-width:0}.demo h3{font-size:20px;line-height:1.3;margin:0 0 12px}.side{border-left:1px solid var(--line);padding-left:30px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 22px;padding:0;font-size:16px;color:var(--muted)}.steps li{border-top:4px solid var(--line);padding-top:8px;line-height:1.3;overflow-wrap:anywhere}.steps li.was{border-color:var(--ok);color:var(--ink)}.steps li.now{border-color:var(--a);color:var(--ink);font-weight:600}
+.doc{background:var(--soft);border-radius:12px;padding:18px 20px;min-height:236px}.doc .no{font:600 16px/1.3 Consolas,"Cascadia Mono",Menlo,monospace;color:var(--muted)}.doc h4{font-size:19px;line-height:1.35;margin:4px 0 10px}.doc p{margin:0 0 10px;line-height:1.5}.doc ul{margin:0;padding:0;list-style:none}.doc li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--line);font-size:17px}.doc li b{white-space:nowrap;font-variant-numeric:tabular-nums}.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;min-height:46px}
+.num{display:flex;gap:8px;align-items:center}.num output{min-width:2.2ch;text-align:center;font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}.num button{min-width:46px}.ask{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+table.st{border-collapse:collapse;width:100%;font-size:17px}.st th,.st td{padding:8px 0;border-top:1px solid var(--line);text-align:left;font-weight:400}.st thead th{border:0;color:var(--muted);font-size:16px}.st td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.st thead th+th{text-align:right}.st tr.chg td{color:var(--a)}.st tr.low td{color:var(--bad)}
+.trail{margin:20px 0 0;padding:0;list-style:none;font-size:16px}.trail li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.trail span:first-child{font:600 16px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;white-space:nowrap}.trail span:last-child{color:var(--muted)}
+.wish{list-style:none;margin:0;padding:0}.wish li{padding:13px 0;border-top:1px solid var(--line)}.wish li:first-child{border:0;padding-top:0}.wish p{margin:0 0 9px;line-height:1.4;font-weight:600}.wish p span{display:block;font-weight:400;color:var(--muted);font-size:16px}.wish .set button{padding:10px 12px}
+.meter{height:20px;border-radius:10px;background:var(--soft);overflow:hidden;display:flex;margin:10px 0 8px}.meter i{display:block;height:100%}.meter .m{background:var(--a)}.meter .s{background:var(--mid)}.meter .c{background:var(--ok)}.plan{list-style:none;margin:6px 0 20px;padding:0;font-size:17px}.plan li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.plan b{white-space:nowrap}.plan b i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--line)}#in b i[data-p="0"]{background:var(--a)}#in b i[data-p="1"]{background:var(--mid)}#in b i[data-p="2"]{background:var(--ok)}.plan .none{color:var(--muted)}#adv{margin:0;padding:14px 16px;background:var(--soft);border-radius:10px;line-height:1.45}
+.res{border-collapse:collapse;width:100%;margin-top:6px}.res th,.res td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}.res thead th{color:var(--muted);font-weight:500;font-size:16px}.res tbody th{font-weight:600}
+.pics3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:18px}.pics3 img{border-radius:12px;border:1px solid var(--line)}
+@media (max-width:820px){.two,.pics3,dl div{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}.demo{padding:16px}.steps{grid-template-columns:repeat(7,1fr)}.steps li{font-size:0;padding-top:0}.steps li.now{font-size:16px;white-space:nowrap;padding-top:8px;overflow:visible}.steps li.now:nth-child(n+5){direction:rtl}.steps{min-height:46px}.res,.res tbody,.res tr,.res th,.res td{display:block}.res thead{display:none}.res tr{border-bottom:1px solid var(--line);padding:12px 0}.res th,.res td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="vh">Odoo ERP: six business cases</h1>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="1692" height="520" alt="Odoo ERP: six business cases, from request to working setup. Functional consulting, training environment, 2026"></picture>
+
+<section style="margin-top:36px">
+<h2>See how one order moves a whole company</h2>
+<p>Take an order for a small fridge factory and follow it from quotation to invoice. Then try the other half of the job: deciding what fits into the project.</p>
+<div class="demo">
+<div class="bar tabs" role="tablist" aria-label="Demo"><button type="button" role="tab" id="t0" aria-controls="p0">Follow an order</button><button type="button" role="tab" id="t1" aria-controls="p1">Plan the project</button></div>
+<div role="tabpanel" id="p0" aria-labelledby="t0"><ol class="steps" id="steps"></ol>
+<div class="two"><div class="col"><div class="doc" id="doc" aria-live="polite"></div><div class="act" id="act"></div></div>
+<div class="col side"><h3>Warehouse</h3><table class="st"><thead><tr><th scope="col">Item</th><th scope="col">In stock</th></tr></thead><tbody id="stock"></tbody></table><h3 style="margin-top:22px">Linked documents</h3><ul class="trail" id="trail" style="margin-top:0"></ul></div></div></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="two"><div class="col"><h3>What the client asks for</h3><ul class="wish" id="wish"></ul></div>
+<div class="col side"><h3 id="bh"></h3><div class="meter" id="meter" role="img"></div><p class="n" id="used" style="margin:0 0 18px"></p><h3>In this project</h3><ul class="plan" id="in"></ul><h3>Later</h3><ul class="plan" id="out"></ul><p id="adv" aria-live="polite"></p></div></div></div>
+</div>
+<p class="n" style="margin-top:14px">A small simulation written for this page, not a copy of Odoo. The company, prices, stock and hours are made up.</p>
+</section>
+
+<section>
+<h2>Six cases</h2>
+<table class="res"><thead><tr><th scope="col">Business</th><th scope="col">What the case covers</th></tr></thead><tbody>
+<tr><th scope="row">IT services</th><td>From lead to quotation, project and invoice</td></tr>
+<tr><th scope="row">Field services</th><td>Timesheet billing, credit control and replenishment</td></tr>
+<tr><th scope="row">Multi-company retail</th><td>Inter-company supply, branches and tiered pricing</td></tr>
+<tr><th scope="row">Appliance manufacturing</th><td>Multi-level parts lists, quality, costing and point of sale</td></tr>
+<tr><th scope="row">Vehicle manufacturing</th><td>Made-to-order sub-assemblies, serial numbers and batch payments</td></tr>
+<tr><th scope="row">Branded apparel</th><td>Trade and consumer sales, project stages, eCommerce and payments</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>How each case was worked</h2>
+<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-tall-dark.svg"><source media="(max-width: 700px)" srcset="assets/how-it-works-tall-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="Four steps: discover, prioritise, design, configure. Standard features first, custom work only when needed."></picture>
+</section>
+
+<section>
+<h2>The working setups</h2>
+<p>Screens from the Odoo Online training environment.</p>
+<div class="pics3">
+<figure><img src="assets/multicompany.webp" width="1200" height="640" loading="lazy" alt="Company list with two clothing companies"><figcaption>Two companies in one shared environment</figcaption></figure>
+<figure><img src="assets/manufacturing.webp" width="1200" height="640" loading="lazy" alt="Manufacturing order with three finished operations"><figcaption>Manufacturing order with its work steps</figcaption></figure>
+<figure><img src="assets/quality.webp" width="1200" height="640" loading="lazy" alt="List of quality checks, passed and failed"><figcaption>Quality checks across production</figcaption></figure>
+<figure><img src="assets/projects.webp" width="1200" height="640" loading="lazy" alt="Task board with the stages of T-shirt production"><figcaption>Production stages of a service-led business</figcaption></figure>
+<figure><img src="assets/timesheets.webp" width="1200" height="640" loading="lazy" alt="Weekly timesheet of cleaning services"><figcaption>Timesheets that feed the invoice</figcaption></figure>
+<figure><img src="assets/commerce.webp" width="1200" height="640" loading="lazy" alt="Order page with a payment confirmation"><figcaption>Customer portal with online payment</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>At a glance</h2>
+<dl>
+<div><dt>Project</dt><dd>Functional consulting portfolio of six end-to-end business cases, 2026</dd></div>
+<div><dt>Environment</dt><dd>Odoo Online training environment</dd></div>
+<div><dt>Method</dt><dd>Discovery, MoSCoW prioritisation, gap-fit analysis, process design and configuration</dd></div>
+<div><dt>Evidence</dt><dd>A traceability matrix links each requirement to a working setup</dd></div>
+<div><dt>Workflows</dt><dd>Multi-company, manufacturing, quality, serial and lot numbers, point of sale and eCommerce</dd></div>
+<div><dt>Judgement</dt><dd>Project or manufacturing, tax, credit and invoicing policies</dd></div>
+</dl>
+<p>Omar Abu Abbass worked on all six cases, from discovery to configuration. This is a personal training project. Odoo is a trademark of Odoo S.A., and this page is not connected to the company.</p>
+<p><a href="https://github.com/oabuabbas/odoo-erp-cases">Details on GitHub</a> · <a href="https://portfolio-omar-abuabbass.vercel.app/">Portfolio</a></p>
+</section>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id), el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }, btn = (text, fn, cls) => { const b = el('button', text, cls); b.type = 'button'; b.onclick = fn; return b; }, pad = n => String(n).padStart(4, '0'), jod = n => `${n} JOD`, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const tabs = [0, 1].map(i => $('t' + i)), open = (i, f) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.setAttribute('aria-pressed', String(k === i)); t.tabIndex = k === i ? 0 : -1; $('p' + k).hidden = k !== i; }); if (f) tabs[i].focus(); }; tabs.forEach((t, i) => { t.onclick = () => open(i); t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); open(1 - i, true); } }; });
+// one order through the factory
+const STEP = ['Quotation', 'Materials', 'Purchase', 'Make', 'Quality', 'Deliver', 'Invoice'], ITEM = { fridge: ['Fridge', 'unit'], cooling: ['Cooling unit', 'unit'], body: ['Body', 'unit'], door: ['Door', 'unit'], comp: ['Compressor', 'unit'], pipe: ['Copper pipe', 'metre'] }, COST = { body: 60, door: 12, comp: 45, pipe: 2 }, LABOUR = 10, PRICE = 240, TRADE = .75, PIPE = 3;
+const S = { stock: { fridge: 0, cooling: 1, body: 6, door: 9, comp: 2, pipe: 20 }, step: 0, qty: 4, trade: false, trail: [], n: { SO: 0, PO: 0, MO: 0, QC: 0, OUT: 0, INV: 0, SN: 0 }, chg: [], bad: false, need: null, buy: {}, serial: [] };
+const price = () => S.trade ? PRICE * TRADE : PRICE, unitCost = 60 + 12 + 45 + 2 * PIPE + LABOUR, id = k => `${k}-${pad(++S.n[k])}`, note = (no, text) => S.trail.push([no, text]), add = (k, n) => { S.stock[k] += n; if (n) S.chg.push(k); };
+function plan() { const make = Math.max(0, S.qty - S.stock.cooling), n = { body: S.qty, door: S.qty, comp: make, pipe: make * PIPE }; S.need = { ...n, make }; S.buy = {}; for (const k in n) if (n[k] > S.stock[k]) S.buy[k] = n[k] - S.stock[k]; }
+const cost = k => Object.entries(k).reduce((a, [i, n]) => a + n * COST[i], 0);
+const go = {
+  confirm() { S.trail = []; S.so = id('SO'); note(S.so, `Order for ${many(S.qty, 'fridge')}`); plan(); S.step = 1; },
+  buy() { S.po = id('PO'); note(S.po, `Bought for ${S.so}`); for (const k in S.buy) add(k, S.buy[k]); S.step = 3; }, skip() { S.step = 3; }, toBuy() { S.step = 2; },
+  make() { S.mo = id('MO'); note(S.mo, `${many(S.qty, 'fridge')} for ${S.so}`); if (S.need.make) { S.sub = id('MO'); note(S.sub, `${many(S.need.make, 'cooling unit')} for ${S.mo}`); } add('comp', -S.need.comp); add('pipe', -S.need.pipe); add('cooling', S.need.make - S.qty); add('body', -S.need.body); add('door', -S.need.door); add('fridge', S.qty); S.serial = Array.from({ length: S.qty }, () => `FR-${pad(++S.n.SN)}`); S.bad = false; S.step = 4; },
+  pass() { S.qc = id('QC'); note(S.qc, `${many(S.qty, 'fridge')} passed`); S.bad = false; S.step = 5; }, fail() { S.qc = id('QC'); note(S.qc, `${S.serial[0]} failed`); S.bad = true; }, fix() { const r = id('MO'); note(r, `Repair of ${S.serial[0]}`); S.fixed = r; S.bad = false; },
+  ship() { S.out = id('OUT'); note(S.out, `Delivered for ${S.so}`); add('fridge', -S.qty); S.step = 6; }, invoice() { S.inv = id('INV'); note(S.inv, `${jod(S.qty * price())} for ${S.so}`); S.step = 7; }, again() { S.step = 0; S.trail = []; S.fixed = null; } };
+const act = k => () => { S.chg = []; go[k](); order(true); };
+function lines(L) { const u = el('ul'); for (const [a, b] of L) { const l = el('li', a); l.append(el('b', b)); u.append(l); } return u; }
+const qty = (k, n) => k === 'pipe' ? many(n, 'metre') : String(n);
+function order(focus) {
+  const cur = Math.min(S.step, 6); $('steps').replaceChildren(...STEP.map((t, i) => { const l = el('li', t, S.step > i ? 'was' : i === cur ? 'now' : ''); if (i === cur) l.setAttribute('aria-current', 'step'); return l; })); if (S.step === 7) $('steps').lastChild.className = 'was now';
+  const d = $('doc'), a = $('act'), put = (no, h, ...x) => d.replaceChildren(el('div', no, 'no'), el('h4', h), ...x), short = Object.keys(S.buy);
+  if (S.step === 0) { const ask = el('div', undefined, 'ask'), kind = el('fieldset', undefined, 'set'), lg = el('legend', 'Customer'); kind.append(lg); for (const [t, v] of [['Walk-in', false], ['Trade', true]]) { const b = btn(t, () => { S.trade = v; order(); $('act').previousElementSibling.querySelectorAll('.set button')[v ? 1 : 0].focus(); }); b.setAttribute('aria-pressed', String(S.trade === v)); kind.append(b); } const num = el('div', undefined, 'num'); const chg = (n, i) => { S.qty = Math.max(1, Math.min(12, S.qty + n)); order(); $('doc').querySelectorAll('.num button')[i].focus(); }; const m = btn('−', () => chg(-1, 0)), p = btn('+', () => chg(1, 1)); m.setAttribute('aria-label', 'One fridge less'); p.setAttribute('aria-label', 'One fridge more'); m.setAttribute('aria-disabled', String(S.qty === 1)); p.setAttribute('aria-disabled', String(S.qty === 12)); num.append(el('span', 'Fridges'), m, el('output', S.qty), p); ask.append(kind, num); put('New quotation', 'Who is buying, and how many?', ask); const L = lines([['Price for one fridge', jod(price())], ['Total', jod(S.qty * price())]]); L.style.marginTop = '16px'; d.append(L, el('p', S.trade ? 'Trade customers pay 25% less. The price list does it, nobody types it in.' : 'Walk-in customers pay the full price.')); d.lastChild.style.margin = '12px 0 0'; a.replaceChildren(btn('Confirm the order', act('confirm'), 'go')); }
+  if (S.step === 1) { put(S.so, 'Do we have the parts?', lines(['body', 'door', 'comp', 'pipe'].filter(k => S.need[k]).map(k => [ITEM[k][0], S.buy[k] ? `needs ${S.need[k]}, short ${S.buy[k]}` : `needs ${S.need[k]}, in stock`])), el('p', S.need.make ? `A fridge contains a cooling unit, which has its own parts list. ${many(S.need.make, 'cooling unit')} must be made first.` : 'The cooling units are in stock already.')); d.lastChild.style.margin = '12px 0 0'; a.replaceChildren(short.length ? btn('Buy the missing parts', act('toBuy'), 'go') : btn('Nothing is missing, start making', act('skip'), 'go')); }
+  if (S.step === 2) { put(S.so, 'Buy only what is missing', lines([...short.map(k => [ITEM[k][0], `${qty(k, S.buy[k])}, ${jod(S.buy[k] * COST[k])}`]), ['Purchase total', jod(cost(S.buy))]])); a.replaceChildren(btn('Receive the parts', act('buy'), 'go')); }
+  if (S.step === 3) { put(S.so, 'Make the fridges', lines([...(S.need.make ? [['1. Build the cooling units', String(S.need.make)]] : []), [`${S.need.make ? 2 : 1}. Assemble body, door and cooling unit`, String(S.qty)], ['Cost of one fridge, parts and work', jod(unitCost)]])); a.replaceChildren(btn('Finish production', act('make'), 'go')); }
+  if (S.step === 4) { S.bad ? put(S.qc, `${S.serial[0]} failed the check`, el('p', 'It cannot be delivered. A repair order brings it back to the line, and the serial number shows which fridge it was.')) : put(S.mo, S.fixed ? 'Repaired. Check them again.' : 'Check every fridge before it leaves', lines([['Serial numbers', S.qty > 1 ? `${S.serial[0]} to ${S.serial[S.qty - 1]}` : S.serial[0]], ['Waiting for a check', String(S.qty)]])); a.replaceChildren(...(S.bad ? [btn('Repair it', act('fix'), 'go')] : [btn('All pass', act('pass'), 'go'), ...(S.fixed ? [] : [btn('One fails', act('fail'))])])); }
+  if (S.step === 5) { put(S.qc, 'Ready to deliver', lines([['Fridges', String(S.qty)], ['Checked', 'All passed']])); a.replaceChildren(btn('Deliver', act('ship'), 'go')); }
+  if (S.step === 6) { put(S.out, 'Invoice what was delivered', lines([[`${S.qty} × ${jod(price())}`, jod(S.qty * price())]])); a.replaceChildren(btn('Create the invoice', act('invoice'), 'go')); }
+  if (S.step === 7) { put(S.inv, 'Done. One order, and every document knows the others.', lines([['Sales', jod(S.qty * price())], ['Cost', jod(S.qty * unitCost)], ['Margin', jod(S.qty * (price() - unitCost))]])); a.replaceChildren(btn('Take another order', act('again'), 'go')); }
+  $('stock').replaceChildren(...Object.keys(ITEM).map(k => { const r = el('tr'), h = el('th', ITEM[k][0]); h.scope = 'row'; r.append(h, el('td', k === 'pipe' ? `${S.stock[k]} m` : S.stock[k])); if (S.chg.includes(k)) r.className = 'chg'; else if ((S.step === 1 || S.step === 2) && S.buy[k]) r.className = 'low'; return r; }));
+  $('trail').replaceChildren(...(S.trail.length ? S.trail : [['–', 'They appear here as the order moves.']]).map(([x, y]) => { const l = el('li'); l.append(el('span', x), el('span', y)); return l; })); if (focus) { const b = $('act').querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+}
+// scope and priorities
+const BUDGET = 24, PRI = ['Must', 'Should', 'Could', 'Not now'], WISH = [['See the stage of every order', 'Standard feature', 2, 0], ['Trade customers pay 25% less', 'A setting', 3, 0], ['Check each fridge before it leaves', 'A setting', 5, 0], ['Sell in the showroom', 'Standard feature', 6, 1], ['Show the logo and colours on invoices', 'A setting', 2, 2], ['Labels with a special layout', 'Custom work', 14, 2], ['Our own app for the drivers', 'Custom work', 60, 3]].map(([t, k, h, p]) => ({ t, k, h, p }));
+WISH.forEach((w, i) => { const l = el('li'), p = el('p', w.t), f = el('fieldset', undefined, 'set'), g = el('legend', `Priority: ${w.t}`, 'vh'); p.append(el('span', `${w.k}, about ${w.h} hours`)); f.append(g); PRI.forEach((n, k) => { const b = btn(n, () => { w.p = k; scope(); }); f.append(b); }); l.append(p, f); $('wish').append(l); });
+function scope() {
+  let left = BUDGET; const inn = [], out = []; for (const k of [0, 1, 2]) for (const w of WISH.filter(w => w.p === k)) if (w.h <= left) { left -= w.h; inn.push(w); } else out.push(w); out.push(...WISH.filter(w => w.p === 3)); const sum = k => inn.filter(w => w.p === k).reduce((a, w) => a + w.h, 0), must = WISH.filter(w => w.p === 0).reduce((a, w) => a + w.h, 0), used = BUDGET - left;
+  [...$('wish').children].forEach((l, i) => l.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(WISH[i].p === k)))); $('bh').textContent = `Budget: ${BUDGET} hours`; $('meter').replaceChildren(...['m', 's', 'c'].map((c, k) => { const i = el('i', undefined, c); i.style.width = sum(k) / BUDGET * 100 + '%'; return i; })); $('used').textContent = `${used} hours used, ${left} left`; $('meter').setAttribute('aria-label', $('used').textContent);
+  const row = w => { const l = el('li', w.t), b = el('b', `${PRI[w.p]}, ${w.h} h`), i = el('i'); i.dataset.p = w.p; b.prepend(i); l.append(b); return l; }; $('in').replaceChildren(...(inn.length ? inn.map(row) : [el('li', 'Nothing yet', 'none')])); $('out').replaceChildren(...(out.length ? out.map(row) : [el('li', 'Nothing', 'none')]));
+  const lost = out.filter(w => w.p === 0), big = out.find(w => w.k === 'Custom work' && w.p < 3), own = inn.find(w => w.k === 'Custom work'), push = out.filter(w => w.p === 1 || w.p === 2); $('adv').textContent = lost.length ? `The musts alone need ${must} hours. Something has to move: a longer project, or fewer musts.`  : own ? `“${own.t}” is custom work and takes ${own.h} of the ${BUDGET} hours.${push.length ? ` It pushes out ${push.map(w => `“${w.t}”`).join(' and ')}.` : ''} Is a standard feature good enough?` : big ? `“${big.t}” is custom work and does not fit. Is there a standard feature that is good enough?` : !inn.length ? 'Give at least one request a priority.' : push.length ? 'The budget is full. The requests under Later wait for a second phase.' : 'Everything you chose fits, with standard features and settings only.';
+}
+order(); scope(); open(0); window.demo = { S, WISH, unitCost, price };
+})();
+</script>
+</body>
+</html>
